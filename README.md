@@ -1,39 +1,115 @@
-# TrueMarket POS
+<div align="center">
 
-TrueMarket POS is a single-store point-of-sale and store operations app built with Next.js and Supabase. It supports cashier checkout and gives managers and owners tools to manage products, stock, staff, shifts, and sales.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/logo/truemarket-horizontal-dark.svg">
+  <img src="public/logo/truemarket-horizontal-light.svg" alt="TrueMarket" width="300">
+</picture>
+
+### Point of sale and store operations for a single South African shop
+
+Checkout, stock, staff, shifts and sales reports in one place, with a separate workspace for each role.
+
+<a href="https://pos-system-kappa-nine.vercel.app"><img src="https://img.shields.io/badge/live_demo-open_%E2%86%92-D6ED78?style=for-the-badge&labelColor=132E26" alt="Open the live demo"></a>
+<a href="docs/OPERATIONS.md"><img src="https://img.shields.io/badge/operations_guide-read-21473B?style=for-the-badge&labelColor=132E26" alt="Read the operations guide"></a>
+
+<img src="https://img.shields.io/badge/Next.js_16-132E26?style=flat-square&logo=nextdotjs&logoColor=F4F6F1" alt="Next.js 16">
+<img src="https://img.shields.io/badge/React_19-132E26?style=flat-square&logo=react&logoColor=D6ED78" alt="React 19">
+<img src="https://img.shields.io/badge/TypeScript-132E26?style=flat-square&logo=typescript&logoColor=D6ED78" alt="TypeScript">
+<img src="https://img.shields.io/badge/Supabase-132E26?style=flat-square&logo=supabase&logoColor=D6ED78" alt="Supabase">
+<img src="https://img.shields.io/badge/Tailwind_CSS_4-132E26?style=flat-square&logo=tailwindcss&logoColor=D6ED78" alt="Tailwind CSS 4">
+<img src="https://img.shields.io/badge/currency-ZAR-132E26?style=flat-square&labelColor=21473B" alt="Currency: ZAR">
+
+<br>
+
+<img src="docs/screenshots/login.png" alt="TrueMarket staff sign-in screen: a dark green panel reading 'A steadier start to every shift' beside the sign-in form" width="100%">
+
+<sub><a href="#features">Features</a> · <a href="#roles">Roles</a> · <a href="#tech-stack">Tech stack</a> · <a href="#run-locally">Run locally</a> · <a href="#project-structure">Project structure</a> · <a href="#notes">Notes</a></sub>
+
+</div>
+
+<br>
 
 ## Features
 
-- Role-based workspaces for cashiers, managers, owners, and developers.
-- POS checkout with barcode or text search, discounts, cash/card/EFT/QR payments, VAT and cash rounding, shift management, and held carts.
-- Local offline sale queue with later synchronization.
-- Product catalog with categories, variants, images, CSV import/export, stock adjustments, and reorder levels.
-- Inventory delivery receiving, purchase orders, and reviewed stock counts.
-- Sales history, receipts, partial or full refunds, and date-range reports with CSV export.
-- Owner tools for team invitations, staff access, store branding, POS settings, promotions, sales targets, shifts, and activity history.
-- Developer workspace for activity history and registered feature flags.
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**Checkout**
+- Barcode or text search, built for USB keyboard-wedge scanners
+- Discounts, cash, card, EFT and QR payments
+- VAT and cash rounding in ZAR
+- Held carts and shift management
+- Offline sale queue that syncs later
+
+</td>
+<td width="50%" valign="top">
+
+**Catalogue and stock**
+- Categories, variants and product images
+- CSV import and export
+- Stock adjustments and reorder levels
+- Delivery receiving and purchase orders
+- Reviewed full-store stock counts
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+**Sales and reporting**
+- Sales history and printable receipts
+- Partial or full refunds with payout method and reference
+- Date-range reports with VAT, refunds and cashier breakdown
+- CSV export
+
+</td>
+<td width="50%" valign="top">
+
+**Running the store**
+- Team invitations and staff access control
+- Store branding and POS settings
+- Promotions and sales targets
+- Shift records and activity history
+- Developer workspace with feature flags
+
+</td>
+</tr>
+</table>
+
+## Roles
+
+Each role signs in to its own workspace. Access is enforced in the database with Supabase Row Level Security, not only in the UI.
+
+| Role | What they can do |
+| --- | --- |
+| **Cashier** | Run checkout, hold carts and manage their shift |
+| **Manager** | Everything a cashier can, plus receive deliveries, finish stock counts and view sales reports |
+| **Owner** | Full access, including team invitations, store settings, promotions, targets and shifts |
+| **Dev** | Activity history and feature flags, with no access to reports, costs, refunds or prices |
 
 ## Tech stack
 
-- Next.js 16 App Router, React 19, and TypeScript
-- Supabase Auth, PostgreSQL, Row Level Security, and Storage
-- Tailwind CSS 4
-- Zod for input validation
+| Layer | Tools |
+| --- | --- |
+| App | Next.js 16 App Router, React 19, TypeScript |
+| Data and auth | Supabase Auth, PostgreSQL, Row Level Security, Storage |
+| Business logic | Server actions and PostgreSQL functions (RPCs) |
+| Styling | Tailwind CSS 4 |
+| Validation | Zod |
+| Offline | IndexedDB sale queue in the browser |
 
 ## Run locally
 
-### Requirements
+**Requirements:** Node.js 20.9 or later and a Supabase project.
 
-- Node.js 20.9 or later
-- A Supabase project
-
-### Install and configure
+**1. Install**
 
 ```bash
 npm ci
 ```
 
-Copy `.env.example` to `.env.local` and set the values for your Supabase project:
+**2. Configure.** Copy `.env.example` to `.env.local` and fill in your Supabase values:
 
 ```dotenv
 NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
@@ -42,34 +118,63 @@ SUPABASE_SERVICE_ROLE_KEY=your-server-only-service-role-key
 NEXT_PUBLIC_APP_URL=http://localhost:3000
 ```
 
-Keep `SUPABASE_SERVICE_ROLE_KEY` private and out of client-side code. Apply the SQL migrations in `supabase/migrations` to the project in filename order using the Supabase CLI or dashboard SQL editor. The app depends on those migrations for its schema, policies, functions, and storage buckets.
+> [!WARNING]
+> Keep `SUPABASE_SERVICE_ROLE_KEY` on the server. Never expose it in client code or share it with staff.
 
-Create the initial owner account through a trusted Supabase Auth/admin workflow and assign its `profiles.role` as `owner`. Owners can then invite cashier and manager accounts from the app. Do not expose service-role credentials to users.
+**3. Set up the database.** Apply the SQL files in `supabase/migrations` in filename order, using the Supabase CLI or the dashboard SQL editor. They create the schema, access policies, functions and storage buckets the app needs.
 
-### Start the development server
+**4. Create the first owner.** Create an account through a trusted Supabase Auth or admin workflow and set its `profiles.role` to `owner`. The owner can then invite managers and cashiers from inside the app.
+
+**5. Start the app**
 
 ```bash
 npm run dev
 ```
 
-Visit [http://localhost:3000](http://localhost:3000); the root route redirects to `/login`.
+Open [http://localhost:3000](http://localhost:3000). The home page redirects to `/login`.
 
-## Other commands
+<details>
+<summary><b>Other commands</b></summary>
 
 ```bash
-npm run lint
-npm run build
-npm run start
+npm run lint    # check code style
+npm run build   # production build
+npm run start   # run the production build
 ```
+
+</details>
+
+<details>
+<summary><b>Demo data</b></summary>
+
+`supabase/seed_supermarket_demo.sql` fills the database with sample supermarket data. Review it first and only run it on a non-production database.
+
+</details>
 
 ## Project structure
 
-- `app/` — App Router pages, server actions, and UI for authentication, POS, catalog, inventory, sales, reports, and role workspaces.
-- `lib/` — Supabase clients, database types, and shared settings/time helpers.
-- `supabase/migrations/` — PostgreSQL schema changes, business functions, and access policies.
-- `supabase/seed_supermarket_demo.sql` — Optional demo data script; review and run it only in a non-production database.
-- `docs/OPERATIONS.md` — Operational guidance, backup/recovery notes, and a launch acceptance checklist.
+```text
+app/                    Pages, server actions and UI
+  pos/                  Checkout screen and offline queue
+  catalog/              Products, categories and CSV import/export
+  inventory/            Deliveries, purchase orders and stock counts
+  sales/                Sales history and refunds
+  reports/              Date-range reports and CSV export
+  owner/                Team, store, POS settings, shifts and activity
+  dev/                  Developer activity and feature flags
+lib/                    Supabase clients, database types and shared helpers
+supabase/migrations/    Schema, business functions and access policies
+docs/OPERATIONS.md      Backups, daily checks and launch checklist
+```
 
-## Operational notes
+## Notes
 
-The app records refunds and payment references but does not process card transactions or move money. Offline checkout depends on a later successful sync. The operations guide includes a launch checklist for the store's browser, barcode scanner, receipt printer, and role restrictions; those checks should be completed in the target environment before relying on the app in a live store.
+- TrueMarket records refunds and payment references. It does **not** process card payments or move money.
+- Sales made offline are only final once they sync.
+- Before using it in a live store, work through the launch checklist in [`docs/OPERATIONS.md`](docs/OPERATIONS.md). It covers the browser, barcode scanner, receipt printer and role restrictions.
+
+<br>
+
+<div align="center">
+<sub>Built by <a href="https://github.com/Legionaka">Legion Cunningham</a> · Johannesburg</sub>
+</div>
