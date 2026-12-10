@@ -9,7 +9,8 @@
 
 Checkout, stock, staff, shifts and sales reports in one place, with a separate workspace for each role.
 
-<a href="https://pos-system-kappa-nine.vercel.app"><img src="https://img.shields.io/badge/live_demo-open_%E2%86%92-D6ED78?style=for-the-badge&labelColor=132E26" alt="Open the live demo"></a>
+<a href="https://pos-system-kappa-nine.vercel.app/demo"><img src="https://img.shields.io/badge/live_demo-no_login_%E2%86%92-D6ED78?style=for-the-badge&labelColor=132E26" alt="Open the live demo, no login needed"></a>
+<a href="#product-tour"><img src="https://img.shields.io/badge/product_tour-32s_video-21473B?style=for-the-badge&labelColor=132E26" alt="Watch the 32-second product tour"></a>
 <a href="docs/OPERATIONS.md"><img src="https://img.shields.io/badge/operations_guide-read-21473B?style=for-the-badge&labelColor=132E26" alt="Read the operations guide"></a>
 
 <img src="https://img.shields.io/badge/Next.js_16-132E26?style=flat-square&logo=nextdotjs&logoColor=F4F6F1" alt="Next.js 16">
@@ -23,11 +24,19 @@ Checkout, stock, staff, shifts and sales reports in one place, with a separate w
 
 <img src="docs/screenshots/login.png" alt="TrueMarket staff sign-in screen: a dark green panel reading 'A steadier start to every shift' beside the sign-in form" width="100%">
 
-<sub><a href="#features">Features</a> · <a href="#roles">Roles</a> · <a href="#tech-stack">Tech stack</a> · <a href="#run-locally">Run locally</a> · <a href="#project-structure">Project structure</a> · <a href="#notes">Notes</a></sub>
+<sub><a href="#product-tour">Product tour</a> · <a href="#features">Features</a> · <a href="#roles">Roles</a> · <a href="#tech-stack">Tech stack</a> · <a href="#run-locally">Run locally</a> · <a href="#project-structure">Project structure</a> · <a href="#notes">Notes</a></sub>
 
 </div>
 
 <br>
+
+## Product tour
+
+A 32-second look at TrueMarket, recorded from the [live demo](https://pos-system-kappa-nine.vercel.app/demo): the dashboard, a checkout from scan to paid, products, stock reorder alerts, sales history and reports.
+
+<a href="docs/video/truemarket-product-video.mp4"><img src="docs/video/truemarket-video-poster.jpg" alt="TrueMarket product tour video: the checkout screen with a coffee and croissant order and VAT included. Click to play." width="100%"></a>
+
+<sub>Click the image to play the video. Want to try it yourself? The <a href="https://pos-system-kappa-nine.vercel.app/demo">live demo</a> opens in the Owner view with sample data, no sign-in needed.</sub>
 
 ## Features
 
@@ -79,7 +88,7 @@ Checkout, stock, staff, shifts and sales reports in one place, with a separate w
 
 ## Roles
 
-Each role signs in to its own workspace. Access is enforced in the database with Supabase Row Level Security, not only in the UI.
+Each role signs in to its own workspace. The live demo shows the Owner view. Access is enforced in the database with Supabase Row Level Security, not only in the UI.
 
 | Role | What they can do |
 | --- | --- |
